@@ -74,8 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
           const message = form.querySelector('[name="message"]')?.value || '';
           const agreeEl = form.querySelector('[name="agree"]');
           const agree = agreeEl ? (agreeEl.checked ? 'yes' : 'no') : '';
-          
-          const pagePath = window.location.href;
+          const pagePath = window.location.pathname + window.location.search;
 
           const rawClientId = await waitForGAClientId(2000);
           const clientId = rawClientId || '';
@@ -97,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
           );
           form.reset();
         } catch (err) {
-          console.error('Error sending', err);
+          console.error('Ошибка отправки', err);
           toggleLoading(form, false);
           showResponse(form, '<span class="form_text_sub">Error sending. Please try again later.</span>');
         }
