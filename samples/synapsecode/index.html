@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Developer Left? PHP & Laravel Application Takeover | Synapse Code</title>
+  <meta name="description" content="Synapse Code takes over, stabilises and maintains existing PHP, Laravel and Symfony applications — no handover or rewrite needed. Start with a $500 System Risk Check, fully refundable.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.remove('no-js'); window.dataLayer = window.dataLayer || [];</script>
+</head>
+<body>
+
+<!-- Icon sprite (Lucide, ISC license) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cost" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.11 5.55a2 2 0 0 0 1.78 0l3.66-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.56 2.27a2 2 0 0 1-1.78 0l-4.22-2.1a2 2 0 0 0-1.78 0l-3.66 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9l4.56-2.27a2 2 0 0 1 1.78 0z"/><path d="M15 5.76v15"/><path d="M9 3.24v15"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Synapse Code — top of page"><img src="assets/img/logo-mark.png" width="180" height="180" alt="">Synapse Code</a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#risk-check">Risk Check</a>
+      <a href="#cases">Case studies</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-dark btn-sm" href="#request" data-cta="nav">Request a Risk Check</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <span class="hero-badge"><span class="tags"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Symfony</span></span>Application takeover &amp; maintenance</span>
+    <h1 class="display" id="hero-title"><span class="line">Your developer left.</span><span class="line blue">We take it from here.</span></h1>
+    <p class="hero-sub">We take over, stabilise and maintain existing PHP, Laravel and Symfony applications. <span class="muted">No handover, documentation or rewrite needed.</span></p>
+    <div class="hero-cta">
+      <a class="btn btn-dark" href="#request" data-cta="hero_primary">Request a System Risk Check <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-soft" href="#how" data-cta="hero_secondary">How takeover works</a>
+    </div>
+    <p class="hero-note">
+      <span><svg class="icon"><use href="#i-check"/></svg>$500 fixed price</span>
+      <span><svg class="icon"><use href="#i-check"/></svg>Report in about a week</span>
+      <span><svg class="icon"><use href="#i-check"/></svg>Full refund if it doesn't help</span>
+    </p>
+
+    <!-- Bento -->
+    <div class="bento" data-reveal>
+      <div class="tile t-report" aria-label="Example System Risk Check report">
+        <div class="window">
+          <div class="window-bar"><i></i><i></i><i></i><span class="url">risk-report · your-app.com</span></div>
+          <div class="window-body">
+            <div class="w-side" aria-hidden="true">
+              <span class="item"><svg class="icon"><use href="#i-gauge"/></svg>Overview</span>
+              <span class="item on"><svg class="icon"><use href="#i-alert"/></svg>Risks<b>5</b></span>
+              <span class="item"><svg class="icon"><use href="#i-zap"/></svg>Quick wins</span>
+              <span class="item"><svg class="icon"><use href="#i-key"/></svg>Access</span>
+              <span class="item"><svg class="icon"><use href="#i-map"/></svg>Plan</span>
+            </div>
+            <div class="w-main">
+              <div class="w-head"><b>Risks ranked by business impact</b><span>Sample report</span></div>
+              <div class="risk"><span class="av crit"><svg class="icon"><use href="#i-db"/></svg></span><span class="t"><b>No verified backups</b><span>A serious incident would mean data loss and a long recovery</span></span><span class="sev crit">Critical</span></div>
+              <div class="risk"><span class="av crit"><svg class="icon"><use href="#i-key"/></svg></span><span class="t"><b>Credentials stored in the repository</b><span>Secrets readable by anyone with access to the code</span></span><span class="sev crit">Critical</span></div>
+              <div class="risk"><span class="av high"><svg class="icon"><use href="#i-clock"/></svg></span><span class="t"><b>Cron jobs piling up in production</b><span>Accumulating until they exhaust server memory</span></span><span class="sev high">High</span></div>
+              <div class="risk"><span class="av high"><svg class="icon"><use href="#i-server"/></svg></span><span class="t"><b>Pending restart nobody dares to run</b><span>Outdated OS and packages on the production server</span></span><span class="sev high">High</span></div>
+              <div class="risk"><span class="av cost"><svg class="icon"><use href="#i-cost"/></svg></span><span class="t"><b>MySQL 5.7 on RDS Extended Support</b><span>≈ $900 / month for standing still</span></span><span class="sev cost">Cost</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tile t-access">
+        <div class="tile-head"><span class="tile-title">Access &amp; ownership</span><span class="tile-meta">Day 1</span></div>
+        <div class="own-list">
+          <div class="own"><span class="ic"><svg class="icon"><use href="#i-git"/></svg></span><b>Code repository</b><span>Yours</span><i></i></div>
+          <div class="own"><span class="ic"><svg class="icon"><use href="#i-cloud"/></svg></span><b>Hosting &amp; cloud</b><span>Yours</span><i></i></div>
+          <div class="own"><span class="ic"><svg class="icon"><use href="#i-globe"/></svg></span><b>Domain &amp; DNS</b><span>Yours</span><i></i></div>
+          <div class="own"><span class="ic"><svg class="icon"><use href="#i-db"/></svg></span><b>Database</b><span>Yours</span><i></i></div>
+          <div class="own"><span class="ic"><svg class="icon"><use href="#i-plug"/></svg></span><b>Third-party accounts</b><span>Yours</span><i></i></div>
+        </div>
+      </div>
+
+      <div class="tile t-speed">
+        <div class="tile-head"><span class="tile-title">Search page</span><span class="tile-meta">Travel platform</span></div>
+        <div class="metric-row"><b>~17s → ~1s</b></div>
+        <div class="bar"><span style="width:100%;background:var(--red)"></span></div>
+        <div class="bar"><span style="width:7%;background:var(--green)"></span></div>
+        <p class="tile-meta" style="margin-top:12px">DB queries on a listing page: <b style="color:var(--ink)">1,072 → 222</b></p>
+      </div>
+
+      <div class="tile t-aws">
+        <div class="tile-head"><span class="tile-title">AWS bill</span><span class="tile-meta">Medical equipment</span></div>
+        <div class="metric-row"><b>−$900</b><span>/ month</span></div>
+        <p class="tile-meta" style="margin:8px 0 12px">Extended Support fees removed with a safe, rehearsed upgrade</p>
+        <span class="chip"><svg class="icon" style="width:13px;height:13px"><use href="#i-db"/></svg>MySQL 5.7 → 8.0</span>
+      </div>
+
+      <div class="tile t-founder">
+        <div class="founder-mini">
+          <div class="faces"><img src="assets/img/valentyn.webp" width="480" height="480" alt="Valentyn Morozov"><span style="background:var(--ink)">+</span></div>
+          <p><b>You talk to the founder</b>No sales department to get past.</p>
+          <span class="join"><svg class="icon"><use href="#i-msg"/></svg>Reply in 1 business day</span>
+        </div>
+      </div>
+
+      <div class="tile t-health">
+        <img src="assets/img/hero-health.webp" width="720" height="720" alt="System health dashboard: unstable metrics turning into a steady heartbeat with a passing health check">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="stack" aria-label="Technologies">
+  <div class="container">
+    <p class="kicker">We take over applications built on</p>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="stack-item"><span class="glyph">php</span>PHP</span>
+      <span class="stack-item"><span class="glyph">L</span>Laravel</span>
+      <span class="stack-item"><span class="glyph">sf</span>Symfony</span>
+      <span class="stack-item"><span class="glyph">CI</span>CodeIgniter</span>
+      <span class="stack-item"><span class="glyph">Ck</span>CakePHP</span>
+      <span class="stack-item"><span class="glyph">Yi</span>Yii</span>
+      <span class="stack-item"><span class="glyph">Zf</span>Zend Framework</span>
+      <span class="stack-item"><span class="glyph">My</span>MySQL</span>
+      <span class="stack-item"><span class="glyph">Pg</span>PostgreSQL</span>
+      <span class="stack-item"><span class="glyph">Rd</span>Redis</span>
+      <span class="stack-item"><span class="glyph">aws</span>AWS</span>
+      <span class="stack-item"><span class="glyph">Dk</span>Docker</span>
+      <!-- duplicate for seamless loop -->
+      <span class="stack-item" aria-hidden="true"><span class="glyph">php</span>PHP</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">L</span>Laravel</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">sf</span>Symfony</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">CI</span>CodeIgniter</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">Ck</span>CakePHP</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">Yi</span>Yii</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">Zf</span>Zend Framework</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">My</span>MySQL</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">Pg</span>PostgreSQL</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">Rd</span>Redis</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">aws</span>AWS</span>
+      <span class="stack-item" aria-hidden="true"><span class="glyph">Dk</span>Docker</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SITUATIONS ============ -->
+<section class="section" aria-labelledby="sit-title">
+  <div class="container">
+    <div class="center-head" data-reveal>
+      <h2 class="h-xl" id="sit-title">Sound familiar?</h2>
+      <p class="lead">Most of our clients come to us after a bad experience. The situation is more common than you think.</p>
+    </div>
+    <div class="cards-4" data-reveal>
+      <article class="fcard">
+        <div class="fcard-media m-blue" aria-hidden="true">
+          <div class="ui">
+            <div class="bubble me">Hi! Checkout is down again — can you take a look?</div>
+            <div class="bubble me">Hello? Any update?</div>
+            <div class="seen">Delivered · no reply</div>
+          </div>
+        </div>
+        <h3>Your developer stopped answering</h3>
+        <p>The freelancer went silent, the agency rotated its team, or the technical co-founder left. We don't need them — we rebuild the picture from what exists.</p>
+      </article>
+      <article class="fcard">
+        <div class="fcard-media m-ink" aria-hidden="true">
+          <div class="ui ui-dark">
+            <div><span class="p">$</span> systemctl status</div>
+            <div class="w">*** System restart required ***</div>
+            <div><span class="p">$</span> ls /backups</div>
+            <div class="d">No such file or directory</div>
+            <div><span class="p">$</span> php -v</div>
+            <div class="w">PHP 7.4 — end of life</div>
+          </div>
+        </div>
+        <h3>Nobody dares to touch production</h3>
+        <p>Unverified backups, a pending restart, failing cron jobs and an end-of-life PHP version you keep postponing.</p>
+      </article>
+      <article class="fcard">
+        <div class="fcard-media m-lav" aria-hidden="true">
+          <div class="ui">
+            <div class="inv-row"><span>AWS bill</span><b>Monthly</b></div>
+            <div class="inv-row"><span>RDS · MySQL 5.7</span><b>usual</b></div>
+            <div class="inv-row hl"><span>Extended Support</span><b>+ $900</b></div>
+            <div class="inv-row"><span>App improvements</span><b>none</b></div>
+          </div>
+        </div>
+        <h3>Outdated versions quietly cost money</h3>
+        <p>End-of-life database and framework versions add risk — and sometimes a monthly AWS Extended Support fee just for standing still.</p>
+      </article>
+      <article class="fcard">
+        <div class="fcard-media m-lime" aria-hidden="true">
+          <div class="ui">
+            <div class="q-row">Upgrade, rewrite or keep? <span class="sev high">?</span></div>
+            <div class="q-row">What breaks on upgrade? <span class="sev high">?</span></div>
+            <div class="q-row">Who controls the servers? <span class="sev high">?</span></div>
+            <div class="q-row">Ready for due diligence? <span class="sev high">?</span></div>
+          </div>
+        </div>
+        <h3>A big decision is coming</h3>
+        <p>Before a major upgrade, a rewrite or an acquisition, get an independent picture — evidence instead of frustration with the current code.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TAKEOVER WORKS ============ -->
+<section class="section" id="how" style="padding-top:40px" aria-labelledby="how-title">
+  <div class="container">
+    <div class="split-head" data-reveal>
+      <h2 class="h-xl" id="how-title">How a takeover works.</h2>
+      <a class="btn btn-dark btn-md" href="#request" data-cta="how_head">Request a Risk Check <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="steps-4" data-reveal>
+      <article>
+        <div class="step-media s-blue" aria-hidden="true">
+          <div class="mini">
+            <div class="mini-row"><svg class="icon"><use href="#i-git"/></svg>Code repository<span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></div>
+            <div class="mini-row"><svg class="icon"><use href="#i-server"/></svg>Servers &amp; cloud<span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></div>
+            <div class="mini-row"><svg class="icon"><use href="#i-globe"/></svg>Domain &amp; DNS<span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></div>
+            <div class="mini-row"><svg class="icon"><use href="#i-db"/></svg>Backups restore<span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></div>
+          </div>
+        </div>
+        <div class="step-cap"><span class="n">1</span><h3>Secure access</h3><p>Inventory and secure code, servers, cloud accounts, domains and third-party services. Recover what's missing. Verify backups actually restore.</p></div>
+      </article>
+      <article>
+        <div class="step-media s-lime" aria-hidden="true">
+          <div class="mini">
+            <div class="mini-line" style="width:55%;background:var(--ink);opacity:.8"></div>
+            <div class="mini-line" style="width:90%"></div>
+            <div class="mini-rank"><span>Backups</span><span style="background:var(--red)"></span></div>
+            <div class="mini-rank"><span>Secrets in repo</span><span style="background:var(--red);width:85%"></span></div>
+            <div class="mini-rank"><span>Cron jobs</span><span style="background:var(--amber);width:65%"></span></div>
+            <div class="mini-rank"><span>PHP version</span><span style="background:var(--amber);width:45%"></span></div>
+          </div>
+        </div>
+        <div class="step-cap"><span class="n">2</span><h3>Assess &amp; document</h3><p>Map the code, database, cron jobs, queues and integrations. Rank every risk by business impact — and write it all down.</p></div>
+      </article>
+      <article>
+        <div class="step-media s-peach" aria-hidden="true">
+          <div class="mini">
+            <div class="mini-row"><svg class="icon"><use href="#i-activity"/></svg>Monitoring &amp; alerts<span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></div>
+            <svg viewBox="0 0 200 54" style="width:100%;height:54px"><polyline fill="none" stroke="#E0533D" stroke-width="2" points="0,30 14,10 26,44 38,6 50,40 62,18 74,36"/><polyline fill="none" stroke="#3EA82E" stroke-width="2.4" points="74,36 90,28 110,30 130,27 150,29 170,28 200,28"/></svg>
+            <div class="mini-row"><svg class="icon"><use href="#i-db"/></svg>Daily backups<span class="ok"><svg class="icon"><use href="#i-check"/></svg></span></div>
+          </div>
+        </div>
+        <div class="step-cap"><span class="n">3</span><h3>Stabilise</h3><p>Fix the failures waiting to happen — then add monitoring, alerting and a deploy process you can trust.</p></div>
+      </article>
+      <article>
+        <div class="step-media s-lav" aria-hidden="true">
+          <div class="mini">
+            <div class="pipe"><span class="chip on">Staging</span><span class="arrow"><svg class="icon"><use href="#i-arrow"/></svg></span><span class="chip on">Tested</span><span class="arrow"><svg class="icon"><use href="#i-arrow"/></svg></span><span class="chip on">Live</span></div>
+            <div class="mini-row"><svg class="icon"><use href="#i-refresh"/></svg>Version upgrades</div>
+            <div class="mini-row"><svg class="icon"><use href="#i-gauge"/></svg>Performance work</div>
+            <div class="mini-row"><svg class="icon"><use href="#i-layers"/></svg>New features</div>
+          </div>
+        </div>
+        <div class="step-cap"><span class="n">4</span><h3>Own &amp; improve</h3><p>Long-term maintenance with one accountable partner: updates, performance work, upgrades and new features.</p></div>
+      </article>
+    </div>
+    <div class="principles" data-reveal>
+      <span class="principle"><svg class="icon"><use href="#i-check"/></svg><b>No handover needed</b> — even if the only copy of the code is on the server</span>
+      <span class="principle"><svg class="icon"><use href="#i-check"/></svg><b>Stabilise first</b> — before any feature talk</span>
+      <span class="principle"><svg class="icon"><use href="#i-check"/></svg><b>No rewrite-by-default</b> — a rewrite needs evidence</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RISK CHECK SCOPE ============ -->
+<section class="section section-cream" id="risk-check" aria-labelledby="rc-title">
+  <div class="container">
+    <div class="split-head" data-reveal>
+      <h2 class="h-xl" id="rc-title">One week.<br>Every risk, ranked.</h2>
+      <p class="lead">A fixed-scope audit of your PHP, Laravel or Symfony application — the same review we run ourselves before taking responsibility for any production system.</p>
+    </div>
+    <div class="fgrid" data-reveal>
+      <div><span class="fic"><svg class="icon"><use href="#i-git"/></svg></span><h3>Code &amp; dependencies</h3><p>Framework and PHP versions, dependency health, security advisories, test coverage — and how risky changes currently are.</p></div>
+      <div><span class="fic"><svg class="icon"><use href="#i-server"/></svg></span><h3>Infrastructure &amp; deploys</h3><p>Hosting and AWS setup, Docker, the deployment process, configuration and backups — and whether they actually restore.</p></div>
+      <div><span class="fic"><svg class="icon"><use href="#i-db"/></svg></span><h3>Database</h3><p>Version and support status, slow queries, indexes, growth — and cost traps like extended-support fees.</p></div>
+      <div><span class="fic"><svg class="icon"><use href="#i-clock"/></svg></span><h3>Cron jobs &amp; queues</h3><p>Scheduled tasks and workers — the silent failure layer where we routinely find the most urgent problems.</p></div>
+      <div><span class="fic"><svg class="icon"><use href="#i-plug"/></svg></span><h3>Integrations</h3><p>Payment, availability, pricing and other third-party connections: failure handling and monitoring.</p></div>
+      <div><span class="fic"><svg class="icon"><use href="#i-key"/></svg></span><h3>Access &amp; ownership</h3><p>Who controls the code, servers, domain and accounts — critical when a previous developer has left.</p></div>
+      <div class="deliv"><span class="fic"><svg class="icon"><use href="#i-file"/></svg></span><h3>Written report</h3><p>Every significant risk ranked by likelihood and business impact, plus quick wins worth doing immediately.</p></div>
+      <div class="deliv"><span class="fic"><svg class="icon"><use href="#i-video"/></svg></span><h3>Plan &amp; walkthrough call</h3><p>A recommended plan for stabilisation, maintenance and upgrades — and a call to go through every finding.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIME OFFER BAND ============ -->
+<section class="lime-band" aria-labelledby="offer-title">
+  <div class="container">
+    <div class="lime-grid" data-reveal>
+      <div>
+        <h2 class="display" id="offer-title">Know exactly what state your app is in.</h2>
+        <p class="lead">Before it decides to show you. <b>$500 fixed price</b> for one application, about a week after we have access. If the report doesn't help, tell us within 14 days and we refund the full fee — <b>you keep the report.</b></p>
+        <a class="btn btn-dark" href="#request" data-cta="offer_band">Request a System Risk Check <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="offer-card">
+        <span class="stamp"><span><b>14-day</b>refund</span></span>
+        <div class="offer-top">
+          <img src="assets/img/hero-health.webp" width="720" height="720" alt="">
+          <div><div class="k">Fixed-scope technical audit</div><div class="t">System Risk Check</div></div>
+        </div>
+        <div class="offer-price"><b>$500</b><span>fixed · one application</span></div>
+        <ul class="offer-list">
+          <li><svg class="icon"><use href="#i-check"/></svg>Written report — risks ranked by business impact</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Quick wins and a recommended plan</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Walkthrough call to go through the findings</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Read-only access, NDA on request</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>The report is yours — with us or without us</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cols-4" data-reveal>
+      <div><span class="n">1</span><h3>Request</h3><p>Tell us about the system and what worries you — even a URL and a hosting invoice is enough to start.</p></div>
+      <div><span class="n">2</span><h3>Grant access</h3><p>Read-only wherever possible: repository, hosting, database. Documented and revocable by you at any time.</p></div>
+      <div><span class="n">3</span><h3>We review</h3><p>Code, infrastructure, database, jobs, integrations and access. Anything urgent is flagged to you immediately.</p></div>
+      <div><span class="n">4</span><h3>Report &amp; call</h3><p>A written, prioritised risk report plus a walkthrough call. No obligation to continue with us.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="section" id="cases" aria-labelledby="cases-title">
+  <div class="container">
+    <div class="center-head" data-reveal>
+      <h2 class="h-xl" id="cases-title">Proof, not promises.</h2>
+      <p class="lead">Real engagements on live PHP, Laravel and Symfony applications — taken over, stabilised and modernised without risky rewrites. Every number comes from a production system we were responsible for.</p>
+    </div>
+    <div class="case-grid" data-reveal>
+      <a class="case" href="https://synapse-code.io/cases/laravel-maintenance-travel-websites" target="_blank" rel="noopener" data-cta="case_travel">
+        <div class="case-media"><img src="assets/img/case-laravel-maintenance-travel-websites.webp" width="800" height="600" alt="Illustration: Laravel search page performance" loading="lazy"></div>
+        <p class="tagline">Maintenance · Travel</p>
+        <h3>Laravel maintenance for two established travel websites</h3>
+        <p>Ongoing technical ownership of two live booking sites — with a controlled release workflow and real monitoring.</p>
+        <div class="case-nums"><div class="num"><b>~17s → ~1s</b><span>search page load</span></div><div class="num"><b>1,072 → 222</b><span>DB queries on a listing page</span></div></div>
+      </a>
+      <a class="case" href="https://synapse-code.io/cases/inherited-laravel-platform-stabilisation" target="_blank" rel="noopener" data-cta="case_inherited">
+        <div class="case-media"><img src="assets/img/case-inherited-laravel-platform-stabilisation.webp" width="800" height="600" alt="Illustration: stabilising an inherited platform" loading="lazy"></div>
+        <p class="tagline">Takeover · Travel</p>
+        <h3>Stabilising an inherited Laravel platform nobody dared to restart</h3>
+        <p>A half-finished Typo3-to-Laravel migration and a 15 GB repository. Audit first — then backups, security fixes and Docker.</p>
+        <div class="case-nums"><div class="num"><b>~500</b><span>tests on a codebase with none</span></div><div class="num"><b>0 → daily</b><span>backups &amp; snapshots</span></div></div>
+      </a>
+      <a class="case" href="https://synapse-code.io/cases/mysql-upgrade-aws-cost-savings" target="_blank" rel="noopener" data-cta="case_mysql">
+        <div class="case-media"><img src="assets/img/case-mysql-upgrade-aws-cost-savings.webp" width="800" height="600" alt="Illustration: MySQL database upgrade" loading="lazy"></div>
+        <p class="tagline">Modernisation · Medical equipment</p>
+        <h3>MySQL upgrade that cut about $10k a year in AWS costs</h3>
+        <p>A rehearsed 5.7 → 8.0 upgrade on RDS around a live legacy application — no rewrite, no disruption.</p>
+        <div class="case-nums"><div class="num"><b>−$900/mo</b><span>Extended Support fees</span></div><div class="num"><b>5.7 → 8.0</b><span>MySQL on RDS</span></div></div>
+      </a>
+    </div>
+    <div class="more-cases">
+      <a class="btn btn-soft btn-md" href="https://synapse-code.io/cases" target="_blank" rel="noopener" data-cta="all_cases">See all case studies <svg class="icon"><use href="#i-ext"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing" aria-labelledby="pricing-title" style="padding-top:40px">
+  <div class="container">
+    <div class="split-head" data-reveal>
+      <h2 class="h-xl" id="pricing-title">Three ways to<br>work with us.</h2>
+      <p class="lead">Each transparent and agreed in writing. Most clients move through them in order: assess first, fix what's urgent, then keep the system in reliable hands.</p>
+    </div>
+    <div class="ptable-wrap" data-reveal>
+      <table class="ptable">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Compare</span></th>
+            <th scope="col" class="hl p-head"><span class="flag">Start here</span><div class="ttl">System Risk Check</div><div class="for">Know where you stand</div><div class="price">$500 <small>fixed</small></div><div class="unit">One application · introductory price</div><a class="btn btn-dark" href="#request" data-cta="pricing_riskcheck">Request a Risk Check</a></th>
+            <th scope="col" class="p-head"><span class="flag" style="color:transparent">.</span><div class="ttl">Projects</div><div class="for">Stabilise, upgrade, build</div><div class="price txt">Time &amp; materials</div><div class="unit">Estimate agreed before each phase</div><a class="btn btn-soft" href="#request" data-cta="pricing_projects">Talk to us</a></th>
+            <th scope="col" class="p-head"><span class="flag" style="color:transparent">.</span><div class="ttl">Monthly retainer</div><div class="for">Keep it in safe hands</div><div class="price txt">Sized to your system</div><div class="unit">Monthly · no lock-in</div><a class="btn btn-soft" href="#request" data-cta="pricing_retainer">Talk to us</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">What it is</th><td class="hl">Fixed-scope audit of code, infrastructure, database, jobs, integrations and access</td><td>Stabilisation, version upgrades, modernisation phases and new features</td><td>Monitoring, fixes, security updates, improvements and incident response</td></tr>
+          <tr><th scope="row">Timeline</th><td class="hl">About a week after access</td><td>Per phase, agreed up front</td><td>Ongoing</td></tr>
+          <tr><th scope="row">You receive</th><td class="hl">Written risk report + walkthrough call</td><td>Transparent time reports</td><td>Monthly summary of work done and recommendations</td></tr>
+          <tr><th scope="row">Budget control</th><td class="hl">Fixed price, confirmed before we start</td><td>You set the budget cap</td><td>Bigger features run as projects — same team, no re-onboarding</td></tr>
+          <tr><th scope="row">Commitment</th><td class="hl"><svg class="icon"><use href="#i-check"/></svg>None — the report is yours</td><td>Phase by phase</td><td><svg class="icon"><use href="#i-check"/></svg>No lock-in</td></tr>
+          <tr><th scope="row">Guarantee</th><td class="hl"><svg class="icon"><use href="#i-check"/></svg>Full refund within 14 days if it doesn't help</td><td>Changes discussed first, never silently billed</td><td>Documented handover if we ever part ways</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="price-foot">
+      <p><b>Why start with an audit?</b> Two applications of the same size can need very different budgets. The Risk Check lets both sides price the work on evidence instead of guesses — you'll never get a number we can't explain line by line.</p>
+    </div>
+    <div class="own-bar" data-reveal>
+      <div class="ttl"><small>Our promise</small>You own everything.</div>
+      <ul>
+        <li><svg class="icon"><use href="#i-check"/></svg>Code, servers, cloud accounts and domains stay yours from day one</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>We work inside your accounts — never the thing you depend on</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Architecture, access and deploy steps documented as we learn them</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Clean, documented handover if we ever part ways</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER ============ -->
+<section class="section section-cream" id="founder" aria-labelledby="founder-title">
+  <div class="container">
+    <div class="founder" data-reveal>
+      <div class="founder-photo">
+        <img class="ph" src="assets/img/valentyn.webp" width="480" height="480" alt="Valentyn Morozov, founder of Synapse Code" loading="lazy">
+        <div class="note"><b>Kyiv · 08:00–20:00 EET</b>Covers the full UK &amp; EU working day</div>
+      </div>
+      <div class="founder-copy">
+        <p class="kicker">The founder</p>
+        <h2 class="h-lg" id="founder-title">Hi, I'm Valentyn.</h2>
+        <p>For more than <strong>15 years</strong> I have been building and running web systems across industries — from small startups to large enterprises, including a Swiss bank. Systems I have built have processed hundreds of thousands of orders and transactions.</p>
+        <p>Synapse Code is deliberately compact: <strong>a senior team of developers and testers</strong>, scaled to each project. There is no sales department to get past — when you write to us, you talk to me, and I stay personally involved in every system we take responsibility for.</p>
+        <div class="stats-4">
+          <div class="stat"><b>24h</b><span>Response time</span></div>
+          <div class="stat"><b>20+</b><span>Happy customers</span></div>
+          <div class="stat"><b>15+</b><span>Years of engineering experience</span></div>
+          <div class="stat"><b>99.9%</b><span>Uptime across maintained systems</span></div>
+        </div>
+        <div class="awards">
+          <img src="assets/img/award-top-clutch-web-developers-2024.webp" width="200" height="270" alt="Clutch Top Company Web Developers 2024" loading="lazy">
+          <img src="assets/img/award-global-award-spring-2024.webp" width="200" height="171" alt="Clutch Global Spring 2024" loading="lazy">
+          <img src="assets/img/award-clutch-1000-2023-award.webp" width="200" height="157" alt="Clutch 1000 2023" loading="lazy">
+          <img src="assets/img/award-clutch-1000-2022-award.webp" width="200" height="167" alt="Top 1000 Companies Clutch Global 2022" loading="lazy">
+          <img src="assets/img/award-clutch-2021.webp" width="200" height="200" alt="Top 1000 Companies Clutch Global 2021" loading="lazy">
+          <img src="assets/img/award-top-rated.webp" width="124" height="124" alt="Top Rated Software Development Companies — SoftwareWorld" loading="lazy">
+        </div>
+        <p style="margin-top:22px"><a class="link" href="https://www.linkedin.com/in/valentyn-morozov-02b8b569/" target="_blank" rel="noopener" data-cta="founder_linkedin">Check my background on LinkedIn ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" aria-labelledby="t-title">
+  <div class="container">
+    <div class="center-head" data-reveal>
+      <h2 class="h-xl" id="t-title">A technical partner,<br>not a ticket queue.</h2>
+      <p class="lead">Founders, CEOs and operators on working with Valentyn and the Synapse Code team.</p>
+    </div>
+  </div>
+  <div class="tmarquee">
+    <div class="ttrack">
+      <figure class="tq"><blockquote>"What stood out most was their ability to balance speed with sustainability — they delivered results on a tight timeline without cutting corners. Synapse Code is simply the best external partner we've worked with."</blockquote><figcaption class="who"><img src="assets/img/t-john-hryshchuk.webp" width="160" height="160" alt="" loading="lazy"><a href="https://www.linkedin.com/in/john-hryshchuk-4777bb30/" target="_blank" rel="noopener"><b>John Hryshchuk</b><span>CEO at Advanced Ultrasound Systems</span></a></figcaption></figure>
+      <figure class="tq"><blockquote>"What I particularly value is that Valentyn approaches the work as a long-term technical partner, not simply as someone completing individual tickets."</blockquote><figcaption class="who"><img src="assets/img/t-eduardo-cifre-sanchez.webp" width="160" height="160" alt="" loading="lazy"><a href="https://www.linkedin.com/in/eduardocifresanchez/" target="_blank" rel="noopener"><b>Eduardo Cifre Sanchez</b><span>Founder at Ranking Superior</span></a></figcaption></figure>
+      <figure class="tq"><blockquote>"They quickly understood the technical requirements and delivered a clean, well-documented solution that worked out of the box. Great communication, fast iterations, and no surprises."</blockquote><figcaption class="who"><img src="assets/img/t-andrii-nasadchuk.webp" width="160" height="160" alt="" loading="lazy"><a href="https://www.linkedin.com/in/andrii-nasadchuk-17173b66/" target="_blank" rel="noopener"><b>Andrii Nasadchuk</b><span>CEO at Aimeice Tech</span></a></figcaption></figure>
+      <figure class="tq"><blockquote>"Their calm, clear communication and dependable delivery made the whole process feel effortless. 10 out of 10 would recommend!"</blockquote><figcaption class="who"><img src="assets/img/t-douglas-brewer.webp" width="160" height="160" alt="" loading="lazy"><a href="https://www.linkedin.com/in/thedouglasbrewer/" target="_blank" rel="noopener"><b>Douglas Brewer</b><span>Founder</span></a></figcaption></figure>
+      <!-- duplicates for seamless loop -->
+      <figure class="tq" aria-hidden="true"><blockquote>"What stood out most was their ability to balance speed with sustainability — they delivered results on a tight timeline without cutting corners. Synapse Code is simply the best external partner we've worked with."</blockquote><figcaption class="who"><img src="assets/img/t-john-hryshchuk.webp" width="160" height="160" alt="" loading="lazy"><span><b>John Hryshchuk</b><span>CEO at Advanced Ultrasound Systems</span></span></figcaption></figure>
+      <figure class="tq" aria-hidden="true"><blockquote>"What I particularly value is that Valentyn approaches the work as a long-term technical partner, not simply as someone completing individual tickets."</blockquote><figcaption class="who"><img src="assets/img/t-eduardo-cifre-sanchez.webp" width="160" height="160" alt="" loading="lazy"><span><b>Eduardo Cifre Sanchez</b><span>Founder at Ranking Superior</span></span></figcaption></figure>
+      <figure class="tq" aria-hidden="true"><blockquote>"They quickly understood the technical requirements and delivered a clean, well-documented solution that worked out of the box. Great communication, fast iterations, and no surprises."</blockquote><figcaption class="who"><img src="assets/img/t-andrii-nasadchuk.webp" width="160" height="160" alt="" loading="lazy"><span><b>Andrii Nasadchuk</b><span>CEO at Aimeice Tech</span></span></figcaption></figure>
+      <figure class="tq" aria-hidden="true"><blockquote>"Their calm, clear communication and dependable delivery made the whole process feel effortless. 10 out of 10 would recommend!"</blockquote><figcaption class="who"><img src="assets/img/t-douglas-brewer.webp" width="160" height="160" alt="" loading="lazy"><span><b>Douglas Brewer</b><span>Founder</span></span></figcaption></figure>
+    </div>
+  </div>
+  <div class="tmarquee rev">
+    <div class="ttrack">
+      <figure class="tq"><blockquote>"Valentyn brings a rare combination of deep technical expertise and strong business acumen. His solutions are smart, practical, and built to last, with a clear focus on quality and sustainability."</blockquote><figcaption class="who"><img src="assets/img/t-victoria-kurashkina.webp" width="160" height="160" alt="" loading="lazy"><a href="https://www.linkedin.com/in/victoria-kurashkina-3b565649/" target="_blank" rel="noopener"><b>Victoria Kurashkina</b><span>Marketing at Advanced Ultrasound Systems</span></a></figcaption></figure>
+      <figure class="tq"><blockquote>"He quickly understood our needs, was deeply involved in the project, and delivered a clear and well-structured solution. Everything went smoothly from start to finish."</blockquote><figcaption class="who"><img src="assets/img/t-pilar-bordonado.webp" width="96" height="96" alt="" loading="lazy"><a href="https://www.linkedin.com/in/pilar-bordonado-20ab2616/" target="_blank" rel="noopener"><b>Pilar Bordonado</b><span>Head of Commercial Operations, Calidad Pascual</span></a></figcaption></figure>
+      <figure class="tq"><blockquote>"He was always responsive, knowledgeable, and focused on finding the right solution. I highly recommend Valentyn to anyone looking for a knowledgeable, reliable, and committed IT professional."</blockquote><figcaption class="who"><img src="assets/img/t-kakhaber-zaalishvili.svg" width="400" height="400" alt="" loading="lazy"><a href="https://www.linkedin.com/in/kakhaber-zaalishvili-535b64244/" target="_blank" rel="noopener"><b>Kakhaber Zaalishvili</b><span>Country Manager Ukraine, Audubon Bioscience</span></a></figcaption></figure>
+      <figure class="tq"><blockquote>"They took ownership of the technical complexity across the backend, frontend, infrastructure, AI workflows, and third-party integrations, replacing a fragile setup with a reliable Symfony, React, and AWS foundation."</blockquote><figcaption class="who"><img src="assets/img/t-eduardo-cifre-sanchez.webp" width="160" height="160" alt="" loading="lazy"><a href="https://www.linkedin.com/in/eduardocifresanchez/" target="_blank" rel="noopener"><b>Eduardo Cifre Sanchez</b><span>Founder at Ranking Superior</span></a></figcaption></figure>
+      <!-- duplicates -->
+      <figure class="tq" aria-hidden="true"><blockquote>"Valentyn brings a rare combination of deep technical expertise and strong business acumen. His solutions are smart, practical, and built to last, with a clear focus on quality and sustainability."</blockquote><figcaption class="who"><img src="assets/img/t-victoria-kurashkina.webp" width="160" height="160" alt="" loading="lazy"><span><b>Victoria Kurashkina</b><span>Marketing at Advanced Ultrasound Systems</span></span></figcaption></figure>
+      <figure class="tq" aria-hidden="true"><blockquote>"He quickly understood our needs, was deeply involved in the project, and delivered a clear and well-structured solution. Everything went smoothly from start to finish."</blockquote><figcaption class="who"><img src="assets/img/t-pilar-bordonado.webp" width="96" height="96" alt="" loading="lazy"><span><b>Pilar Bordonado</b><span>Head of Commercial Operations, Calidad Pascual</span></span></figcaption></figure>
+      <figure class="tq" aria-hidden="true"><blockquote>"He was always responsive, knowledgeable, and focused on finding the right solution. I highly recommend Valentyn to anyone looking for a knowledgeable, reliable, and committed IT professional."</blockquote><figcaption class="who"><img src="assets/img/t-kakhaber-zaalishvili.svg" width="400" height="400" alt="" loading="lazy"><span><b>Kakhaber Zaalishvili</b><span>Country Manager Ukraine, Audubon Bioscience</span></span></figcaption></figure>
+      <figure class="tq" aria-hidden="true"><blockquote>"They took ownership of the technical complexity across the backend, frontend, infrastructure, AI workflows, and third-party integrations, replacing a fragile setup with a reliable Symfony, React, and AWS foundation."</blockquote><figcaption class="who"><img src="assets/img/t-eduardo-cifre-sanchez.webp" width="160" height="160" alt="" loading="lazy"><span><b>Eduardo Cifre Sanchez</b><span>Founder at Ranking Superior</span></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-cream" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="faq-side">
+        <p class="kicker">FAQ</p>
+        <h2 class="h-lg" id="faq-title" style="margin-top:14px">Questions owners ask before handing over the keys.</h2>
+        <p class="lead">Not the question you had? Ask us directly — we reply within one business day.</p>
+        <a class="btn btn-dark btn-md" href="#request" data-cta="faq_side">Ask us anything <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open><summary>The previous developer is unreachable. Is that a blocker?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">No. A handover helps but isn't required. We reconstruct the picture from what exists — repositories, servers, databases, DNS, third-party accounts and the running application. Even when the only copy of the code is the one on the server, we recover it, put it under version control and document everything we find.</div></details>
+        <details class="faq-item"><summary>Will you just tell us to rewrite everything?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">Almost never. Our default is to stabilise and improve what exists. A rewrite is recommended only when the assessment shows the system genuinely can't be evolved safely — with the evidence to back it up.</div></details>
+        <details class="faq-item"><summary>What does the $500 System Risk Check cover?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">One web application built on PHP, Laravel or Symfony, with its admin area, API, scheduled jobs and queues: up to two code repositories, one production environment, one database, and every third-party integration checked. Fixing what we find isn't included — the report tells you what to fix and in what order. Larger systems and acquisition due diligence get a separate fixed quote before anything starts.</div></details>
+        <details class="faq-item"><summary>What if the report isn't useful to us?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">Tell us within 14 days of receiving it and we refund the full fee. You keep the report.</div></details>
+        <details class="faq-item"><summary>Is it safe to give you access?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">Read-only wherever possible. Access is granted by you, scoped to what the work needs, documented, and revocable at any time. NDAs are standard practice on request.</div></details>
+        <details class="faq-item"><summary>How fast can you start?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">Securing access and removing immediate risks typically starts within the first days. The Risk Check takes about a week from the day we have access — and anything urgent is flagged to you immediately, not saved for the report.</div></details>
+        <details class="faq-item"><summary>Who owns the code and accounts?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">You do — always. Repositories, servers, cloud accounts, domains and third-party services stay under your ownership, and we work inside your accounts. If we ever part ways, you get a clean, documented handover with credentials returned and a transition period for your next team.</div></details>
+        <details class="faq-item"><summary>Our app runs on an old PHP or Laravel version. Is that a problem?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">No — old systems are our normal workload. We support end-of-life versions while they're stabilised, then usually propose a staged path via version upgrades or incremental modernisation, without a big-bang rewrite.</div></details>
+        <details class="faq-item"><summary>What technologies do you work with?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">PHP — Laravel, Symfony and legacy frameworks (CodeIgniter, CakePHP, Yii, Zend Framework); MySQL, PostgreSQL, Redis, queues and cron jobs, AWS and Docker; React, Vue.js, Angular and Svelte on the frontend; and payment, availability, pricing, Shopify, Salesforce, SAP and other third-party integrations.</div></details>
+        <details class="faq-item"><summary>Do you work in our time zone?<span class="pm"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="a">Our engineers are based in Kyiv (EET) and work across an 08:00–20:00 local window — a full UK and European working day. For US clients, fixes and releases go out while your traffic is lowest, and our afternoon overlaps your morning, so questions still get answered the same day.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA + FORM (demo stub) ============ -->
+<section class="final" id="request" aria-labelledby="final-title">
+  <div class="container">
+    <h2 class="display" id="final-title"><span class="line">One week from now,</span><span class="line blue">you'll know what you're running.</span></h2>
+    <p class="lead">Tell us where your application lives and what worries you. We reply within one business day with the scope and a fixed price for the audit — with no obligation to continue with us.</p>
+
+    <form class="form-card" id="lead-form" novalidate>
+      <div class="form-top">
+        <div class="who"><img src="assets/img/valentyn.webp" width="480" height="480" alt=""><span><b>Valentyn Morozov</b>Founder — reads every request personally</span></div>
+        <div class="steps-ind" data-steps><span data-step-label>Step 1 of 2</span><i class="on"></i><i></i></div>
+      </div>
+
+      <div class="fstep" data-step="1">
+        <h3>What's going on with your application?</h3>
+        <div class="chips" role="radiogroup" aria-label="Your situation" data-group="situation">
+          <label class="chip-opt"><input type="radio" name="situation" value="developer_left"><span>Developer or agency left</span></label>
+          <label class="chip-opt"><input type="radio" name="situation" value="unstable"><span>Slow, crashing or unstable</span></label>
+          <label class="chip-opt"><input type="radio" name="situation" value="outdated"><span>Outdated PHP, Laravel or MySQL</span></label>
+          <label class="chip-opt"><input type="radio" name="situation" value="upgrade_rewrite"><span>Planning an upgrade or rewrite</span></label>
+          <label class="chip-opt"><input type="radio" name="situation" value="due_diligence"><span>Due diligence for an acquisition</span></label>
+          <label class="chip-opt"><input type="radio" name="situation" value="health_check"><span>Just want a health check</span></label>
+        </div>
+        <p class="chips-err">Please pick the option closest to your situation.</p>
+        <div class="fields">
+          <div class="field full">
+            <label for="f-url">Application URL <em>(optional)</em></label>
+            <input id="f-url" name="app_url" type="text" inputmode="url" placeholder="https://your-app.com" autocomplete="url">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-dark" type="button" data-next>Continue <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div class="fstep" data-step="2" hidden>
+        <h3>Where should we send the scope and price?</h3>
+        <div class="fields">
+          <div class="field"><label for="f-first">First name</label><input id="f-first" name="first_name" type="text" autocomplete="given-name" required><span class="err">Required.</span></div>
+          <div class="field"><label for="f-last">Last name</label><input id="f-last" name="last_name" type="text" autocomplete="family-name" required><span class="err">Required.</span></div>
+          <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required><span class="err">Please enter a valid email.</span></div>
+          <div class="field"><label for="f-company">Company <em>(optional)</em></label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
+          <div class="field full"><label for="f-msg">What worries you most? <em>(optional)</em></label><textarea id="f-msg" name="concern" placeholder="E.g. our developer left in March, the site is slow and we're on Laravel 6…"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-soft" type="button" data-back>Back</button>
+          <button class="btn btn-dark" type="submit">Request my Risk Check <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="form-legal">We reply within one business day · NDA on request · No obligation to continue</p>
+      </div>
+
+      <div class="done" data-step="done" hidden>
+        <span class="okc"><svg class="icon"><use href="#i-check"/></svg></span>
+        <h3>Request received<span data-name></span>!</h3>
+        <p>Here's what happens next:</p>
+        <ol class="next">
+          <li><b>Within 1 business day</b><span>We confirm your system fits the $500 scope — or send a separate fixed quote.</span></li>
+          <li><b>Before we start</b><span>NDA if you need one, then read-only access you control and can revoke.</span></li>
+          <li><b>About a week later</b><span>Your written risk report and a walkthrough call.</span></li>
+          <li><b>Then</b><span>Your call — work with us, your own team or another vendor.</span></li>
+        </ol>
+        <span class="demo-note"><svg class="icon" style="width:15px;height:15px"><use href="#i-alert"/></svg>Demo mode: this test form doesn't send any data.</span>
+      </div>
+    </form>
+    <p class="final-alt">Prefer email? <a class="link" href="mailto:info@synapse-code.io">info@synapse-code.io</a></p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <svg class="wave" viewBox="0 0 1440 30" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30V14C60 14 60 4 120 4s60 10 120 10 60-10 120-10 60 10 120 10 60-10 120-10 60 10 120 10 60-10 120-10 60 10 120 10 60-10 120-10 60 10 120 10 60-10 120-10 60 10 120 10v16Z"/></svg>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top"><img src="assets/img/logo-mark.png" width="180" height="180" alt="">Synapse Code</a>
+        <p>We take over, stabilise, maintain and improve existing PHP, Laravel and Symfony applications — a long-term technical partner for the system your business runs on.</p>
+        <a class="btn btn-white btn-sm" href="#request" data-cta="footer">Request a Risk Check</a>
+      </div>
+      <div>
+        <h4>On this page</h4>
+        <ul><li><a href="#how">How it works</a></li><li><a href="#risk-check">System Risk Check</a></li><li><a href="#cases">Case studies</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="https://synapse-code.io/about-us" target="_blank" rel="noopener">About us</a></li><li><a href="https://synapse-code.io/how-we-work" target="_blank" rel="noopener">How we work</a></li><li><a href="https://synapse-code.io/insights" target="_blank" rel="noopener">Insights</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="mailto:info@synapse-code.io">info@synapse-code.io</a></li><li><a href="https://www.linkedin.com/in/valentyn-morozov-02b8b569/" target="_blank" rel="noopener">LinkedIn</a></li><li><span style="color:rgba(247,246,243,.6)">Kyiv, Ukraine — clients across the UK, EU &amp; US</span></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> SYNAPSE CODE</span><span>PHP · LARAVEL · SYMFONY</span></div>
+  </div>
+</footer>
+
+<div class="mcta" data-mcta><a class="btn btn-dark" href="#request" data-cta="mobile_sticky">Request a System Risk Check <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
