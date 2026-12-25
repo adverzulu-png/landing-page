@@ -236,21 +236,27 @@
 								<div class="card__card card__big card__white video-cases">
 									<div class="video-cases__grid">
 										<div class="video-cases__item">
-											<div class="video-cases__frame">
-												<video class="video-cases__player" controls playsinline preload="none" width="1080" height="1920" poster="poster_adclario.jpg" data-case="adclario" aria-label="AdClario video case study">
-													<source src="case_l.mp4" type="video/mp4"/>
-												</video>
-												<button type="button" class="video-cases__play" hidden aria-label="Play AdClario video case study">Watch case · 2:33</button>
-											</div>
+											<button type="button" class="video-cases__frame"
+												data-video-src="case_l.mp4"
+												data-poster="poster_adclario.jpg"
+												data-case="adclario"
+												data-title="AdClario · 2:33"
+												aria-label="Watch AdClario video case study (2:33)">
+												<img class="video-cases__poster" src="poster_adclario.jpg" alt="AdClario case study preview" width="1080" height="1920" loading="lazy"/>
+												<span class="video-cases__play" aria-hidden="true">Watch case · 2:33</span>
+											</button>
 											<p class="video-cases__caption"><b>AdClario (2:33):</b> Google Search didn't pay back, so I rebuilt acquisition with Demand Gen for reach, Meta Ads for leads, intent pages, and a 100–200 click signal.</p>
 										</div>
 										<div class="video-cases__item">
-											<div class="video-cases__frame">
-												<video class="video-cases__player" controls playsinline preload="none" width="1080" height="1920" poster="poster_you2ads.jpg" data-case="you2ads" aria-label="You2Ads video case study">
-													<source src="case_r.mp4" type="video/mp4"/>
-												</video>
-												<button type="button" class="video-cases__play" hidden aria-label="Play You2Ads video case study">Watch case · 3:07</button>
-											</div>
+											<button type="button" class="video-cases__frame"
+												data-video-src="case_r.mp4"
+												data-poster="poster_you2ads.jpg"
+												data-case="you2ads"
+												data-title="You2Ads · 3:07"
+												aria-label="Watch You2Ads video case study (3:07)">
+												<img class="video-cases__poster" src="poster_you2ads.jpg" alt="You2Ads case study preview" width="1080" height="1920" loading="lazy"/>
+												<span class="video-cases__play" aria-hidden="true">Watch case · 3:07</span>
+											</button>
 											<p class="video-cases__caption"><b>You2Ads (3:07):</b> Few buyers search for a YouTube Ads team, so I built acquisition on Meta with landing page consulting, intent-matched heroes, dual GTM + Meta Pixel events, and soft-conversion remarketing.</p>
 										</div>
 									</div>
@@ -786,6 +792,17 @@
 				</footer>
 			</div>
 		</div>
+		
+		<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="videoModalTitle">
+			<div class="video-modal__bar" id="videoModalBar">
+				<span class="video-modal__title" id="videoModalTitle"></span>
+				<button type="button" class="video-modal__close" id="videoModalClose" aria-label="Close video">✕</button>
+			</div>
+			<div class="video-modal__stage" id="videoModalStage">
+				<video class="video-modal__player" id="videoModalPlayer" controls playsinline preload="metadata" width="1080" height="1920"></video>
+			</div>
+		</div>
+		
 		<script>
 		(function () {
 			var header = document.getElementById('header');
@@ -885,48 +902,101 @@
 	
 	<script>
 	(function () {
-		var videos = document.querySelectorAll('.video-cases__player');
-		if (!videos.length) return;
+		var triggers = document.querySelectorAll('.video-cases__frame[data-video-src]');
+		var modal = document.getElementById('videoModal');
+		var stage = document.getElementById('videoModalStage');
+		var bar = document.getElementById('videoModalBar');
+		var titleEl = document.getElementById('videoModalTitle');
+		var closeBtn = document.getElementById('videoModalClose');
+		var player = document.getElementById('videoModalPlayer');
 
-		function startVideo(video, frame) {
-			video.controls = true;
-			frame.classList.add('is-playing');
-			var p = video.play();
-			if (p && typeof p.catch === 'function') p.catch(function () {});
+		if (!triggers.length || !modal || !player) return;
+
+		var currentCase = '';
+		var lastTrigger = null;
+		var tracked = {};
+
+		function trackPlay(caseName) {
+			if (!caseName || tracked[caseName]) return;
+			tracked[caseName] = true;
+			window.dataLayer = window.dataLayer || [];
+			window.dataLayer.push({
+				event: 'shlp_case_video_play',
+				case_name: caseName
+			});
 		}
 
-		videos.forEach(function (video) {
-			var frame = video.closest('.video-cases__frame');
-			var btn = frame ? frame.querySelector('.video-cases__play') : null;
-			if (btn && frame) {
-				video.controls = false;
-				btn.hidden = false;
-				btn.addEventListener('click', function () {
-					startVideo(video, frame);
-				});
-				video.addEventListener('click', function () {
-					if (!frame.classList.contains('is-playing')) startVideo(video, frame);
-				});
+		function openModal(trigger) {
+			var src = trigger.dataset.videoSrc;
+			var poster = trigger.dataset.poster || '';
+			var caseName = trigger.dataset.case || '';
+			var title = trigger.dataset.title || '';
+
+			if (!src) return;
+
+			lastTrigger = trigger;
+			if (titleEl) titleEl.textContent = title;
+
+			if (player.getAttribute('src') !== src) {
+				player.pause();
+				player.poster = poster;
+				player.setAttribute('src', src);
+				player.setAttribute('aria-label', title ? title + ' video case study' : 'Video case study');
+			}
+			currentCase = caseName;
+
+			document.documentElement.classList.add('video-modal-open');
+			document.body.classList.add('video-modal-open');
+			modal.classList.add('is-open');
+			modal.setAttribute('aria-hidden', 'false');
+
+			var p = player.play();
+			if (p && typeof p.catch === 'function') {
+				p.catch(function () {});
 			}
 
-			var tracked = false;
-			video.addEventListener('play', function () {
-				if (frame) {
-					video.controls = true;
-					frame.classList.add('is-playing');
-				}
-				videos.forEach(function (other) {
-					if (other !== video && !other.paused) other.pause();
-				});
-				if (!tracked) {
-					tracked = true;
-					window.dataLayer = window.dataLayer || [];
-					window.dataLayer.push({
-						event: 'shlp_case_video_play',
-						case_name: video.dataset.case || ''
-					});
-				}
+			if (closeBtn) closeBtn.focus({ preventScroll: true });
+		}
+
+		function closeModal() {
+			if (!modal.classList.contains('is-open')) return;
+
+			player.pause();
+			modal.classList.remove('is-open');
+			modal.setAttribute('aria-hidden', 'true');
+			document.documentElement.classList.remove('video-modal-open');
+			document.body.classList.remove('video-modal-open');
+
+			if (lastTrigger) {
+				lastTrigger.focus({ preventScroll: true });
+				lastTrigger = null;
+			}
+		}
+
+		triggers.forEach(function (trigger) {
+			trigger.addEventListener('click', function () {
+				openModal(trigger);
 			});
+		});
+
+		player.addEventListener('play', function () {
+			trackPlay(currentCase);
+		});
+
+		if (closeBtn) {
+			closeBtn.addEventListener('click', closeModal);
+		}
+
+		modal.addEventListener('click', function (e) {
+			if (e.target === modal || e.target === stage || e.target === bar) {
+				closeModal();
+			}
+		});
+
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+				closeModal();
+			}
 		});
 	})();
 	</script>
